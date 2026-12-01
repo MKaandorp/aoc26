@@ -1,61 +1,79 @@
 :root {
-    /* Colors */
-    --color-paper: #faf8f3;
-    --color-ink: #292824;
-    --color-muted: #85827a;
-    --color-border: #e8e3d9;
-    --color-accent: #647c69;
-    --color-secondary: #b67c65;
+	/* Colors */
+	--color-paper: #faf8f3;
+	--color-ink: #292824;
+	--color-muted: #85827a;
+	--color-border: #e8e3d9;
+	--color-accent: #647c69;
+	--color-secondary: #b67c65;
 
-    /* Typography */
-    --font-story: 'Literata Variable', 'Literata', Georgia, serif;
-    --font-ui: 'DM Sans Variable', 'DM Sans', sans-serif;
-    --font-code: 'IBM Plex Mono', monospace;
+	/* Typography */
+	--font-story: 'Literata Variable', 'Literata', Georgia, serif;
+	--font-ui: 'DM Sans Variable', 'DM Sans', sans-serif;
+	--font-code: 'IBM Plex Mono', monospace;
 
-    /* Layout */
-    --content-width: 680px;
-    --illustration-width: 900px;
+	/* Layout */
+	--content-width: 680px;
+	--illustration-width: 900px;
 
-    /* Spacing */
-    --space-xs: 8px;
-    --space-sm: 16px;
-    --space-md: 24px;
-    --space-lg: 48px;
-    --space-xl: 80px;
+	/* Spacing */
+	--space-xs: 8px;
+	--space-sm: 16px;
+	--space-md: 24px;
+	--space-lg: 48px;
+	--space-xl: 80px;
 
-    /* Illustrations */
-    --stroke-width: 1.5px;
-    --radius: 4px;
+	/* Illustrations */
+	--stroke-width: 1.5px;
+	--radius: 4px;
 
-    /* Animation */
-    --transition-duration: 400ms;
+	/* Animation */
+	--transition-duration: 400ms;
 }
 
 body {
-    margin: 0;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-story);
-    font-size: 19px;
-    line-height: 1.75;
+	margin: 0;
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-story);
+	font-size: 19px;
+	line-height: 1.75;
 }
 
 article {
-    max-width: var(--content-width);
-    margin-inline: auto;
-    padding: 48px 24px;
+	max-width: var(--content-width);
+	margin-inline: auto;
+	padding: 48px 24px;
 }
 /* Code highlighting (Shiki css-variables theme): mostly ink, accents carry meaning */
 :root {
-    --shiki-foreground: var(--color-ink);
-    --shiki-background: transparent;
-    --shiki-token-keyword: var(--color-accent);
-    --shiki-token-string: var(--color-secondary);
-    --shiki-token-string-expression: var(--color-secondary);
-    --shiki-token-constant: var(--color-ink);
-    --shiki-token-comment: var(--color-muted);
-    --shiki-token-function: var(--color-ink);
-    --shiki-token-parameter: var(--color-ink);
-    --shiki-token-punctuation: var(--color-muted);
-    --shiki-token-link: var(--color-accent);
+	--shiki-foreground: var(--color-ink);
+	--shiki-background: transparent;
+	--shiki-token-keyword: var(--color-accent);
+	--shiki-token-string: var(--color-secondary);
+	--shiki-token-string-expression: var(--color-secondary);
+	--shiki-token-constant: var(--color-ink);
+	--shiki-token-comment: var(--color-muted);
+	--shiki-token-function: var(--color-ink);
+	--shiki-token-parameter: var(--color-ink);
+	--shiki-token-punctuation: var(--color-muted);
+	--shiki-token-link: var(--color-accent);
+}
+
+/* Links: ink text with a quiet underline, never browser blue */
+a {
+	color: var(--color-ink);
+	text-decoration: underline;
+	text-decoration-color: var(--color-muted);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+a:hover {
+	text-decoration-color: var(--color-ink);
+}
+
+a:focus-visible {
+	outline: 2px solid var(--color-ink);
+	outline-offset: 3px;
 }
