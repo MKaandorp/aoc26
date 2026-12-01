@@ -7,3 +7,10 @@ bun.lockb
 
 # Miscellaneous
 /static/
+
+# Vendored docs (contain intentionally invalid example code)
+/.github/skills/
+/.github/agents/
+
+# Standalone illustration previews
+/src/lib/illustrations/**/preview.html
