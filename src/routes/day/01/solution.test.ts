@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { mostCommon, parse, part1 } from './solution';
+import { leastCommon, mostCommon, parse, part1, part2 } from './solution';
 
 const example = `57
 57
@@ -35,9 +35,23 @@ describe('day 1', () => {
 		expect(part1(example)).toBe(186276);
 	});
 
+	it('finds the three least common IDs in the example', () => {
+		expect(leastCommon(parse(example), 3).sort()).toEqual([45, 55, 78]);
+	});
+
+	it('solves part 2 for the example', () => {
+		expect(part2(example)).toBe(193050);
+	});
+
 	it.runIf(existsSync(inputPath))('solves part 1 for the puzzle input', () => {
 		const answer = part1(readFileSync(inputPath, 'utf8'));
 		console.log('Day 1 part 1:', answer);
+		expect(answer).toBeTypeOf('number');
+	});
+
+	it.runIf(existsSync(inputPath))('solves part 2 for the puzzle input', () => {
+		const answer = part2(readFileSync(inputPath, 'utf8'));
+		console.log('Day 1 part 2:', answer);
 		expect(answer).toBeTypeOf('number');
 	});
 });
