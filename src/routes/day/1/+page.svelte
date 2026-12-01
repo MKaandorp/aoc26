@@ -1,6 +1,8 @@
 <script lang="ts">
 	import ShedScene from '#lib/illustrations/shed-scene/ShedScene.svelte';
 	import { countIds, frequencies, leastCommon, mostCommon, parse, product } from './solution';
+	import { resolve } from '$app/paths';
+	import { meta } from './meta';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -128,7 +130,7 @@
 </script>
 
 <svelte:head>
-	<title>Day 1 · The Dusty Shed</title>
+	<title>Day 1 · {meta.title}</title>
 </svelte:head>
 
 {#snippet crate(id: number, size: number, cls: string)}
@@ -146,8 +148,8 @@
 		<ShedScene />
 	</div>
 
-	<p class="kicker">Day 1</p>
-	<h1>The Dusty Shed</h1>
+	<p class="kicker"><a class="back" href={resolve('/')}>All chapters</a> · Day 1</p>
+	<h1>{meta.title}</h1>
 	<p class="source">
 		<a href="https://adventofcode.com/2026/day/1" rel="external">adventofcode.com/2026/day/1</a>
 	</p>
@@ -610,6 +612,15 @@
 	.aside {
 		font-size: 0.9rem;
 		color: var(--color-muted);
+	}
+
+	.back {
+		color: var(--color-muted);
+		text-decoration-color: var(--color-border);
+	}
+
+	.back:hover {
+		color: var(--color-ink);
 	}
 
 	.source {

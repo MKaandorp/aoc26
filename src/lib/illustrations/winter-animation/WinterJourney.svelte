@@ -152,9 +152,9 @@
 		gap: 1rem;
 		padding: 0.5rem 1rem 1rem;
 		color: var(--ink);
-		font:
-			italic 0.85rem Georgia,
-			serif;
+		font-family: var(--font-story, Georgia, serif);
+		font-style: italic;
+		font-size: 0.85rem;
 	}
 	button {
 		background: transparent;
@@ -162,7 +162,8 @@
 		border-radius: 4px;
 		padding: 0.35rem 0.75rem;
 		color: var(--ink);
-		font: 0.8rem system-ui;
+		font-family: var(--font-ui, system-ui, sans-serif);
+		font-size: 0.8rem;
 		cursor: pointer;
 	}
 	button:focus-visible {
