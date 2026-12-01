@@ -45,3 +45,17 @@ article {
     margin-inline: auto;
     padding: 48px 24px;
 }
+/* Code highlighting (Shiki css-variables theme): mostly ink, accents carry meaning */
+:root {
+    --shiki-foreground: var(--color-ink);
+    --shiki-background: transparent;
+    --shiki-token-keyword: var(--color-accent);
+    --shiki-token-string: var(--color-secondary);
+    --shiki-token-string-expression: var(--color-secondary);
+    --shiki-token-constant: var(--color-ink);
+    --shiki-token-comment: var(--color-muted);
+    --shiki-token-function: var(--color-ink);
+    --shiki-token-parameter: var(--color-ink);
+    --shiki-token-punctuation: var(--color-muted);
+    --shiki-token-link: var(--color-accent);
+}
