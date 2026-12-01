@@ -6,25 +6,34 @@ export function parse(input: string): number[] {
 		.map(Number);
 }
 
-/** Returns each distinct ID, sorted from most to least frequent. */
-function byFrequency(ids: number[]): number[] {
+/** Tallies how often each ID occurs, in order of first appearance. */
+export function countIds(ids: number[]): Map<number, number> {
 	const counts = new Map<number, number>();
 	for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
+	return counts;
+}
 
-	return [...counts.entries()].sort(([, a], [, b]) => b - a).map(([id]) => id);
+/** Returns each distinct ID with its count, sorted from most to least frequent. */
+export function frequencies(ids: number[]): [id: number, count: number][] {
+	return [...countIds(ids).entries()].sort(([, a], [, b]) => b - a);
 }
 
 /** Returns the `n` most frequent IDs, most frequent first. */
 export function mostCommon(ids: number[], n: number): number[] {
-	return byFrequency(ids).slice(0, n);
+	return frequencies(ids)
+		.slice(0, n)
+		.map(([id]) => id);
 }
 
 /** Returns the `n` least frequent IDs, least frequent first. */
 export function leastCommon(ids: number[], n: number): number[] {
-	return byFrequency(ids).reverse().slice(0, n);
+	return frequencies(ids)
+		.reverse()
+		.slice(0, n)
+		.map(([id]) => id);
 }
 
-const product = (ids: number[]) => ids.reduce((acc, id) => acc * id, 1);
+export const product = (ids: number[]) => ids.reduce((acc, id) => acc * id, 1);
 
 export function part1(input: string): number {
 	return product(mostCommon(parse(input), 3));
