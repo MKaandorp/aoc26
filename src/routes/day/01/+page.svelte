@@ -1,7 +1,9 @@
 <script lang="ts">
 	import WinterJourney from '#lib/illustrations/winter-animation/WinterJourney.svelte';
 	import { countIds, frequencies, leastCommon, mostCommon, parse, product } from './solution';
-	import source from './solution.ts?raw';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	const EXAMPLE_IDS = [
 		57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76
@@ -115,13 +117,6 @@
 
 	// Example pile: a gentle, deterministic tilt per crate so it looks hand-placed.
 	const tilt = (i: number) => (((i * 37) % 7) - 3) * 1.4;
-
-	const snippet = (name: string) => {
-		const start = source.indexOf(`export function ${name}`);
-		const end = source.indexOf('\n}\n', start);
-		return source.slice(start, end + 2);
-	};
-	const code = ['countIds', 'frequencies', 'mostCommon', 'leastCommon'].map(snippet).join('\n\n');
 
 	const fmt = (n: number) => n.toLocaleString('en-US');
 	const answers = $derived(
@@ -353,7 +348,11 @@
 		<i>O</i>(<i>k</i> log <i>k</i>) time. Then picking the three tallest or shortest is just reading
 		from either end. The picture above runs on these exact functions.
 	</p>
-	<pre><code>{code}</code></pre>
+	<div class="code">
+		<!-- Highlighted at prerender time from our own solution.ts; never user input. -->
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+		{@html data.code}
+	</div>
 
 	<!-- 6. Conclusion -->
 	<h2>Loading the train</h2>
@@ -415,7 +414,6 @@
 	}
 
 	code,
-	pre,
 	.count,
 	.picked-list,
 	.answers dd {
@@ -626,8 +624,9 @@
 		opacity: 0;
 	}
 
-	pre {
+	.code :global(pre) {
 		margin: var(--space-md) 0;
+		font-family: var(--font-code);
 		padding: 0 0 0 var(--space-sm);
 		border-left: 1px solid var(--color-border);
 		overflow-x: auto;
