@@ -59,3 +59,21 @@ article {
     --shiki-token-punctuation: var(--color-muted);
     --shiki-token-link: var(--color-accent);
 }
+
+/* Links: ink text with a quiet underline, never browser blue */
+a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-muted);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration-color: var(--color-ink);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+}
