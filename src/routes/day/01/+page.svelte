@@ -1,5 +1,5 @@
 <script lang="ts">
-	import WinterJourney from '#lib/illustrations/winter-animation/WinterJourney.svelte';
+	import ShedScene from '#lib/illustrations/shed-scene/ShedScene.svelte';
 	import { countIds, frequencies, leastCommon, mostCommon, parse, product } from './solution';
 	import type { PageProps } from './$types';
 
@@ -143,7 +143,7 @@
 <article>
 	<!-- 1. Illustrated introduction -->
 	<div class="wide">
-		<WinterJourney />
+		<ShedScene />
 	</div>
 
 	<p class="kicker">Day 1</p>
